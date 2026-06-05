@@ -7,7 +7,7 @@ metadata:
     role: api
     env: demo
 spec: 
-  replicas: 2
+  replicas: 1
   strategy: 
     type: RollingUpdate
     rollingUpdate:
@@ -21,15 +21,18 @@ spec:
       labels:
         role: api
     spec:
-      imagePullSecrets:
-      - name: ecr-registry-secret
+      #imagePullSecrets:
+      #- name: ecr-registry-secret
       containers:
       - name: api
-        image: 407622020962.dkr.ecr.us-east-1.amazonaws.com/backend:latest
+        image: yjain75/nodejs-backend:latest
         imagePullPolicy: Always
         env:
           - name: MONGO_CONN_STR
-            value: mongodb://mongodb-svc:27017/todo?directConnection=true
+           #value: mongodb://mongodb-svc:27017/todo?directConnection=true
+            value: mongodb://mongodb-svc.three-tier.svc.cluster.local:27017/todo?directConnection=true
+          - name: USE_DB_AUTH
+            value: "true"
           - name: MONGO_USERNAME
             valueFrom:
               secretKeyRef:
@@ -40,6 +43,14 @@ spec:
               secretKeyRef:
                 name: mongo-sec
                 key: password
+        ports:
+        - containerPort: 3500
+        livenessProbe: 
+          httpGet:
+            path: /ok
+            port: 3500
+          initialDelaySeconds: 2
+            kubectl get endpoints -n three-tier mongodb-svc            # Check if MongoDB pod exists and its status
         ports:
         - containerPort: 3500
         livenessProbe: 
