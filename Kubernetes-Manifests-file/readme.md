@@ -12,9 +12,9 @@ Go to the database manifest file to run mongo db pod
 
 ```shell
 kubectl create namespace three-tier #create namespace given in files
-kubectl apply -f secret.yaml
+kubectl apply -f secrets.yaml
 kubectl apply -f pv.yaml
-kubectl apply -f pvd.yaml
+kubectl apply -f pvc.yaml
 kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
 or
