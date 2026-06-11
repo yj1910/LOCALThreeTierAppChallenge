@@ -21,14 +21,16 @@ spec:
       labels:
         role: frontend
     spec: 
-      imagePullSecrets:
-      - name: ecr-registry-secret
+      #imagePullSecrets:
+      #- name: ecr-registry-secret
       containers:
       - name: frontend
-        image: 407622020962.dkr.ecr.us-east-1.amazonaws.com/frontend:latest
+        image: yjain75/nodejs-frontend:latest
         imagePullPolicy: Always
         env:
           - name: REACT_APP_BACKEND_URL
-            value: "http://backend.amanpathakdevops.study/api/tasks"
+            #value: "http://backend.amanpathakdevops.study/api/tasks" #realtime register domain
+            #value: "https://special-engine-9xv9wp455g5cp7qx-3500.app.github.dev/api/tasks" #codepsace url
+            value: "https://special-engine-9xv9wp455g5cp7qx-8080.app.github.dev/api/tasks" #ingress
         ports:
         - containerPort: 3000
